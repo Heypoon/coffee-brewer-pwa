@@ -50,17 +50,17 @@
     .card-title { font-size: 0.92rem; font-weight: 700; color: #e5e7eb; display: flex; align-items: center; gap: 6px; }
     .tag-pill { font-size: 0.74rem; font-weight: 700; color: var(--amber); background: var(--amber-glow); border: 1px solid rgba(245, 158, 11, 0.35); padding: 3px 9px; border-radius: 12px; }
 
-    /* Recipe Cards List */
+    /* Recipe Cards List (Full Multi-line Display) */
     .recipe-list { display: flex; flex-direction: column; gap: 10px; }
-    .recipe-item { background: var(--card-inner); border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.2s; }
+    .recipe-item { background: var(--card-inner); border: 1.5px solid var(--border); border-radius: 14px; padding: 12px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: 0.2s; }
     .recipe-item.active { border-color: var(--amber); background: rgba(245, 158, 11, 0.08); }
     .recipe-num { width: 28px; height: 28px; border-radius: 8px; background: #2d2620; color: var(--muted); font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .recipe-item.active .recipe-num { background: var(--amber); color: #111; }
     .recipe-info { flex: 1; min-width: 0; }
-    .recipe-name { font-weight: 700; font-size: 0.94rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .recipe-sub { font-size: 0.77rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .recipe-name { font-weight: 700; font-size: 0.93rem; line-height: 1.35; white-space: normal; word-break: break-word; }
+    .recipe-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; line-height: 1.4; white-space: normal; word-break: break-word; }
     .recipe-item.active .recipe-sub { color: #fbbf24; }
-    .recipe-arrow { color: var(--muted); font-weight: 700; }
+    .recipe-arrow { color: var(--muted); font-weight: 700; flex-shrink: 0; font-size: 0.85rem; }
 
     /* Sub-mode buttons (Devil recipe) */
     .mode-switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
