@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f0d0b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>BrewMaster PRO - 淺中焙手沖 & Hario Switch 互動計算器</title>
+  <title>BrewMaster PRO - 淺中焙手沖互動計算器</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/924/924514.png" />
   <style>
@@ -38,10 +38,10 @@
     .icon-btn.active { border-color: var(--amber); background: var(--amber-glow); color: var(--amber); }
     .badge-count { background: var(--amber); color: #000; font-weight: 800; font-size: 0.72rem; padding: 1px 6px; border-radius: 10px; }
 
-    /* Dripper Selector (3 Big Tabs) */
-    .dripper-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--card); padding: 8px; border-radius: 18px; border: 1px solid var(--border); margin-bottom: 16px; }
-    .dripper-tab { border: none; background: transparent; color: var(--text); padding: 14px 8px; border-radius: 13px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 0.9rem; transition: 0.2s; }
-    .dripper-tab svg { width: 24px; height: 24px; }
+    /* Dripper Selector (4 Tabs) */
+    .dripper-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--card); padding: 7px; border-radius: 18px; border: 1px solid var(--border); margin-bottom: 16px; }
+    .dripper-tab { border: none; background: transparent; color: var(--text); padding: 12px 4px; border-radius: 13px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-weight: 700; font-size: 0.78rem; transition: 0.2s; text-align: center; }
+    .dripper-tab svg { width: 22px; height: 22px; }
     .dripper-tab.active { background: var(--amber); color: #111; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3); }
 
     /* Section Card */
@@ -57,8 +57,8 @@
     .recipe-num { width: 28px; height: 28px; border-radius: 8px; background: #2d2620; color: var(--muted); font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .recipe-item.active .recipe-num { background: var(--amber); color: #111; }
     .recipe-info { flex: 1; min-width: 0; }
-    .recipe-name { font-weight: 700; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .recipe-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .recipe-name { font-weight: 700; font-size: 0.94rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .recipe-sub { font-size: 0.77rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .recipe-item.active .recipe-sub { color: #fbbf24; }
     .recipe-arrow { color: var(--muted); font-weight: 700; }
 
@@ -78,7 +78,7 @@
     .cool-helper { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.35); font-size: 0.8rem; color: #93c5fd; display: none; }
 
     /* Big Valve Indicator & Step Timeline */
-    .valve-banner { padding: 14px; border-radius: 14px; font-weight: 800; font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; transition: 0.25s; }
+    .valve-banner { padding: 14px; border-radius: 14px; font-weight: 800; font-size: 1.12rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; transition: 0.25s; }
     .valve-open { background: rgba(16, 185, 129, 0.16); border: 2px solid var(--open); color: #34d399; }
     .valve-closed { background: rgba(239, 68, 68, 0.18); border: 2px solid var(--closed); color: #f87171; }
     .step-timeline { display: flex; flex-direction: column; gap: 8px; }
@@ -116,7 +116,7 @@
       </div>
       <div>
         <div class="brand-title">BrewMaster <span class="pro-badge">PRO</span></div>
-        <div class="brand-sub">淺中焙手沖 & Hario Switch 互動計算器</div>
+        <div class="brand-sub">淺中焙手沖 · 四大濾杯互動計算器</div>
       </div>
     </div>
     <div class="Action-bar">
@@ -126,11 +126,11 @@
     </div>
   </div>
 
-  <!-- 3 Big Dripper Selector Buttons -->
+  <!-- 4 Big Dripper Selector Buttons -->
   <div class="dripper-tabs">
     <button class="dripper-tab active" data-dripper="switch">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="15" cy="12" r="2.5" fill="currentColor"/></svg>
-      <span>Hario Switch</span>
+      <span>Switch</span>
     </button>
     <button class="dripper-tab" data-dripper="kadou">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>
@@ -138,7 +138,11 @@
     </button>
     <button class="dripper-tab" data-dripper="v60">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 5 21 5 14 15 14 20 10 20 10 15 3 5"/></svg>
-      <span>Hario V60</span>
+      <span>V60</span>
+    </button>
+    <button class="dripper-tab" data-dripper="bluebottle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-2.5 11H6.5L4 6z"/><line x1="6" y1="20" x2="18" y2="20"/><line x1="12" y1="17" x2="12" y2="20"/></svg>
+      <span>藍瓶濾杯</span>
     </button>
   </div>
 
@@ -320,8 +324,8 @@
       kadou: [
         {
           id: 'kadou_3',
-          name: 'Kadou 星芒濾杯「淺中焙三刀流」',
-          sub: '建議 15g 粉 · 1:15.5 · 高流速立體肋骨專用',
+          name: '星芒濾杯「淺中焙三刀流」',
+          sub: '建議 15g 粉 · 1:15.5 · 高流速立體肋骨標準法',
           tag: '高香氣層次',
           coffee: 15, ratio: 15.5, temp: '92°C–93°C',
           steps: (c, w) => [
@@ -331,8 +335,33 @@
           ]
         },
         {
+          id: 'kadou_4',
+          name: '星芒濾杯「四段擾流高萃取法」',
+          sub: '建議 15g 粉 · 1:15 · 防星芒流速過快 · 補厚實甜感',
+          tag: '高甜度厚實',
+          coffee: 15, ratio: 15, temp: '93°C',
+          steps: (c, w) => [
+            { t: 0, valve: 'OPEN', target: Math.round(c * 2.5), desc: '柔和悶蒸 30 秒，盡量均勻濕潤粉層' },
+            { t: 30, valve: 'OPEN', target: Math.round(w * 0.45), desc: '第二段中水柱由內向外繞圈，增加擾流' },
+            { t: 65, valve: 'OPEN', target: Math.round(w * 0.75), desc: '第三段拉高水柱繞圈，提升淺焙萃取率' },
+            { t: 100, valve: 'OPEN', target: w, desc: '最後一段中心細水收尾，約 2:20 完成' }
+          ]
+        },
+        {
+          id: 'kadou_split',
+          name: '星芒濾杯「大小水斷水法」',
+          sub: '建議 15g 粉 · 1:16 · 前段大水搶花香 · 尾段細水補甜',
+          tag: '極致花果香',
+          coffee: 15, ratio: 16, temp: '92°C',
+          steps: (c, w) => [
+            { t: 0, valve: 'OPEN', target: Math.round(c * 2.7), desc: '柔水悶蒸 35 秒，釋放乾香與花氣' },
+            { t: 35, valve: 'OPEN', target: Math.round(w * 0.67), desc: '大水柱快速繞圈拉高水位，沖出明亮果酸' },
+            { t: 75, valve: 'OPEN', target: w, desc: '待水位略降後，中心細水溫柔補滿至總水量' }
+          ]
+        },
+        {
           id: 'kadou_ice',
-          name: 'Kadou 星芒濾杯「極速急冷冰手沖」',
+          name: '星芒濾杯「極速急冷冰手沖」',
           sub: '建議 16g 粉 · 1:15 · 150g 熱水 + 90g 冰塊',
           tag: '星芒急冷',
           coffee: 16, ratio: 15, temp: '93°C + 冰塊',
@@ -362,8 +391,33 @@
           ]
         },
         {
+          id: 'v60_hoffmann',
+          name: 'James Hoffmann「單杯終極五段法」',
+          sub: '建議 15g 粉 · 1:16.5 · 全程高溫 · 淺焙極致風味',
+          tag: '高溫五段脈衝',
+          coffee: 15, ratio: 16.5, temp: '95°C',
+          steps: (c, w) => [
+            { t: 0, valve: 'OPEN', target: Math.round(w * 0.2), desc: '第一段悶蒸並輕輕搖晃濾杯 (Swirl)' },
+            { t: 45, valve: 'OPEN', target: Math.round(w * 0.4), desc: '第二段繞圈注水，維持高粉床溫度' },
+            { t: 70, valve: 'OPEN', target: Math.round(w * 0.6), desc: '第三段穩定注水' },
+            { t: 90, valve: 'OPEN', target: Math.round(w * 0.8), desc: '第四段穩定注水' },
+            { t: 110, valve: 'OPEN', target: w, desc: '尾段注水後輕搖濾杯整平粉床，約 3:00 完成' }
+          ]
+        },
+        {
+          id: 'v60_lance',
+          name: 'Lance Hedrick「1-2-1 雙段高甜法」',
+          sub: '建議 15g 粉 · 1:16.5 · 長悶蒸一氣呵成 · 零失手',
+          tag: '長悶蒸高甜度',
+          coffee: 15, ratio: 16.5, temp: '93°C',
+          steps: (c, w) => [
+            { t: 0, valve: 'OPEN', target: Math.round(c * 3), desc: '三倍水量悶蒸並輕搖，讓淺中焙充分排氣 1 分鐘' },
+            { t: 60, valve: 'OPEN', target: w, desc: '穩定慢速由內向外繞圈一次注滿，輕搖濾杯收尾（約 2:40 流完）' }
+          ]
+        },
+        {
           id: 'v60_one',
-          name: 'Hario V60「一刀流 / 兩段式明亮沖法」',
+          name: 'Hario V60「兩段式明亮茶感沖法」',
           sub: '建議 15g 粉 · 1:16 · 乾淨度極高 · 突出茶感花香',
           tag: '乾淨花果茶感',
           coffee: 15, ratio: 16, temp: '93°C',
@@ -371,6 +425,33 @@
             { t: 0, valve: 'OPEN', target: Math.round(c * 3), desc: '悶蒸 35 秒，讓淺中焙豆完整排氣' },
             { t: 35, valve: 'OPEN', target: Math.round(w * 0.65), desc: '穩定中水柱由內向外繞圈注水' },
             { t: 70, valve: 'OPEN', target: w, desc: '中心定點注水至總水量，約 2:15 完成' }
+          ]
+        }
+      ],
+      bluebottle: [
+        {
+          id: 'bb_official',
+          name: '藍瓶官方經典四段法 (Blue Bottle)',
+          sub: '建議 22g 粉 · 1:16 · 平底濾紙專屬 · 均勻扎實',
+          tag: '官方標準四段',
+          coffee: 22, ratio: 16, temp: '93°C',
+          steps: (c, w) => [
+            { t: 0, valve: 'OPEN', target: Math.round(w * 0.13), desc: '由外向內畫圈悶蒸 45 秒，確保平底均勻吸水' },
+            { t: 45, valve: 'OPEN', target: Math.round(w * 0.43), desc: '第二段螺旋繞圈注水，避開濾紙邊緣' },
+            { t: 90, valve: 'OPEN', target: Math.round(w * 0.71), desc: '第三段緩慢繞圈注水，保持平底水位穩定' },
+            { t: 135, valve: 'OPEN', target: w, desc: '第四段中心溫柔收尾，約 3:00 流乾' }
+          ]
+        },
+        {
+          id: 'bb_sweet',
+          name: '藍瓶淺中焙「單杯三段高甜法」',
+          sub: '建議 15g 粉 · 1:16 · 突出平底甜感與圓潤 Body',
+          tag: '單杯圓潤甜感',
+          coffee: 15, ratio: 16, temp: '92°C',
+          steps: (c, w) => [
+            { t: 0, valve: 'OPEN', target: Math.round(c * 3), desc: '柔水均勻悶蒸 40 秒，讓粉層膨脹排氣' },
+            { t: 40, valve: 'OPEN', target: Math.round(w * 0.6), desc: '中細水柱緩慢繞圈，利用平底延長接觸時間' },
+            { t: 80, valve: 'OPEN', target: w, desc: '中心小圈注滿至總水量，約 2:25–2:35 完成' }
           ]
         }
       ]
@@ -451,7 +532,7 @@
         const immersionWater = w - Math.round(w * 0.428);
         const roomWater = Math.round(immersionWater * 0.35);
         coolHelper.style.display = 'block';
-        coolHelper.innerHTML = `💡 <strong>70°C 快速降溫秘訣：</strong>完成 120g 滴濾後，手沖壺內留約 <strong>${immersionWater}g</strong> 熱水，直接兌入約 <strong>${roomWater}g 室溫水</strong>即可瞬間降至約 70°C！`;
+        coolHelper.innerHTML = `💡 <strong>70°C 快速降溫秘訣：</strong>完成前兩段滴濾後，手沖壺內留約 <strong>${immersionWater}g</strong> 熱水，直接兌入約 <strong>${roomWater}g 室溫水</strong>即可瞬間降至約 70°C！`;
       } else {
         coolHelper.style.display = 'none';
       }
@@ -479,7 +560,7 @@
       const dot = document.getElementById('miniDot');
       if (cur.valve === 'OPEN') {
         banner.className = 'valve-banner valve-open';
-        document.getElementById('valveText').textContent = currentDripper === 'switch' ? '🟢 開閥滴濾 (OPEN)' : '🟢 穩定滴濾注水';
+        document.getElementById('valveText').textContent = currentDripper === 'switch' ? '🟢 開閥滴濾 (OPEN)' : '💧 滴濾注水進行中';
         dot.className = 'status-dot';
       } else {
         banner.className = 'valve-banner valve-closed';
