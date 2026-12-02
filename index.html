@@ -34,8 +34,9 @@
     .brand-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
 
     .Action-bar { display: flex; gap: 8px; flex-wrap: wrap; }
-    .icon-btn { background: var(--card-inner); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: 0.2s; }
+    .icon-btn { background: var(--card-inner); border: 1px solid var(--border); color: var(--text); padding: 8px 11px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; transition: 0.2s; }
     .icon-btn.active { border-color: var(--amber); background: var(--amber-glow); color: var(--amber); }
+    .icon-btn.ai-highlight { border-color: rgba(245, 158, 11, 0.65); background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(180, 83, 9, 0.15)); color: #fbbf24; }
     .badge-count { background: var(--amber); color: #000; font-weight: 800; font-size: 0.72rem; padding: 1px 6px; border-radius: 10px; }
 
     /* Dripper Selector (4 Tabs) */
@@ -46,9 +47,9 @@
 
     /* Section Card */
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 16px; }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
     .card-title { font-size: 0.92rem; font-weight: 700; color: #e5e7eb; display: flex; align-items: center; gap: 6px; }
-    .tag-pill { font-size: 0.74rem; font-weight: 700; color: var(--amber); background: var(--amber-glow); border: 1px solid rgba(245, 158, 11, 0.35); padding: 3px 9px; border-radius: 12px; }
+    .tag-pill { font-size: 0.74rem; font-weight: 700; color: var(--amber); background: var(--amber-glow); border: 1px solid rgba(245, 158, 11, 0.35); padding: 3px 9px; border-radius: 12px; white-space: nowrap; }
 
     /* Recipe Cards List (Full Multi-line Display) */
     .recipe-list { display: flex; flex-direction: column; gap: 10px; }
@@ -98,12 +99,30 @@
     .ctrl-btns { display: flex; align-items: center; gap: 8px; }
     .round-btn { width: 44px; height: 44px; border-radius: 13px; border: 1px solid var(--border); background: var(--card-inner); color: var(--text); font-size: 1.05rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .main-play-btn { background: var(--amber); color: #111; border: none; padding: 0 18px; height: 48px; border-radius: 14px; font-weight: 800; font-size: 0.95rem; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .main-play-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    /* Modal for Notes */
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    /* Modals */
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100; }
     .modal.show { display: flex; }
-    .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 460px; padding: 18px; max-height: 85vh; overflow-y: auto; }
+    .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 480px; padding: 18px; max-height: 88vh; overflow-y: auto; }
     .note-item { background: var(--card-inner); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 0.82rem; }
+
+    /* Camera & AI Recommendation Styles */
+    .cam-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .cam-btn { background: var(--card-inner); border: 1.5px dashed #4b3f35; color: var(--text); padding: 14px 10px; border-radius: 14px; font-size: 0.88rem; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: 0.2s; }
+    .cam-btn:active { border-color: var(--amber); background: var(--amber-glow); }
+    .preview-wrap { width: 100%; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 12px; display: none; background: #000; text-align: center; }
+    .preview-wrap img { max-width: 100%; max-height: 220px; object-fit: contain; display: block; margin: 0 auto; }
+    .api-box { background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.78rem; color: var(--muted); }
+    .api-box summary { cursor: pointer; font-weight: 700; color: #e5e7eb; outline: none; }
+    .api-row { display: flex; gap: 6px; margin-top: 8px; }
+    .api-row input { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: #14110f; color: var(--text); font-size: 0.82rem; }
+    .api-row button { padding: 0 12px; border-radius: 8px; border: none; background: var(--amber); color: #111; font-weight: 800; font-size: 0.8rem; cursor: pointer; }
+    .ai-result { background: rgba(245, 158, 11, 0.08); border: 1.5px solid rgba(245, 158, 11, 0.45); border-radius: 14px; padding: 14px; margin-top: 12px; display: none; }
+    .ai-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .ai-chip { font-size: 0.74rem; background: var(--card-inner); border: 1px solid var(--border); padding: 3px 8px; border-radius: 8px; color: #fde68a; }
+    .ai-reason { font-size: 0.84rem; color: #e5e7eb; margin: 8px 0; line-height: 1.5; }
+    .ai-tip { font-size: 0.8rem; color: #93c5fd; background: rgba(59, 130, 246, 0.12); padding: 8px 10px; border-radius: 8px; margin-bottom: 12px; }
   </style>
 </head>
 <body>
@@ -120,6 +139,7 @@
       </div>
     </div>
     <div class="Action-bar">
+      <button id="aiCamBtn" class="icon-btn ai-highlight">📷 影豆推薦</button>
       <button id="wakeBtn" class="icon-btn" title="防止手機螢幕熄滅">📱 防熄芒</button>
       <button id="soundBtn" class="icon-btn active" title="切換提示音效">🔊 音效</button>
       <button id="noteBtn" class="icon-btn">📖 筆記 <span id="noteCount" class="badge-count">0</span></button>
@@ -220,6 +240,59 @@
     </div>
   </div>
 
+  <!-- AI Bean Photo Recommendation Modal (OpenRouter Free Vision) -->
+  <div id="aiModal" class="modal">
+    <div class="modal-box">
+      <div class="card-header">
+        <div class="card-title">📷 影豆推薦沖煮法</div>
+        <button id="closeAiBtn" class="icon-btn">✕ 關閉</button>
+      </div>
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
+        拍攝<strong>咖啡豆包裝袋標籤</strong>（香港免 VPN 直連 OpenRouter 免費睇圖模型，讀出產區、處理法與風味）或直接拍攝<strong>咖啡豆本身</strong>（支援免 Key 離線色度分析）。
+      </p>
+
+      <div class="cam-actions">
+        <button id="takePhotoBtn" class="cam-btn">
+          <span style="font-size:1.4rem;">📸</span>
+          <span>即時開啟相機影相</span>
+        </button>
+        <button id="pickPhotoBtn" class="cam-btn">
+          <span style="font-size:1.4rem;">🖼️</span>
+          <span>從手機相簿揀相</span>
+        </button>
+      </div>
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;" />
+      <input type="file" id="galleryInput" accept="image/*" style="display:none;" />
+
+      <div id="previewWrap" class="preview-wrap">
+        <img id="beanPreviewImg" alt="咖啡豆預覽" />
+      </div>
+
+      <details class="api-box" id="apiDetails">
+        <summary id="apiStatusSummary">🔑 OpenRouter 免費睇圖設定（未設定，目前使用離線色度分析）</summary>
+        <p style="margin-top:6px; line-height:1.4;">
+          貼上你的 OpenRouter API Key（預設呼叫免費視覺路由 <code>openrouter/free</code>）。Key 只會儲存在你手機本機，不會上傳至任何第三方伺服器。
+        </p>
+        <div class="api-row">
+          <input type="password" id="openrouterKeyInput" placeholder="貼上 sk-or-v1-... 開頭的 API Key" />
+          <button id="saveKeyBtn">儲存</button>
+        </div>
+      </details>
+
+      <button id="analyzeBtn" class="main-play-btn" style="width:100%; justify-content:center;" disabled>🔍 分析咖啡豆並推薦沖法</button>
+
+      <div id="aiResultBox" class="ai-result">
+        <div style="font-size:0.78rem; color:var(--amber); font-weight:700;" id="aiModeLabel">✨ OpenRouter 免費視覺推薦</div>
+        <div style="font-size:1.05rem; font-weight:800; margin-top:4px;" id="aiBeanName">-</div>
+        <div class="ai-meta" id="aiMetaChips"></div>
+        <div style="font-size:0.9rem; font-weight:700; color:#34d399; margin-top:6px;" id="aiRecTitle">-</div>
+        <div class="ai-reason" id="aiRecReason">-</div>
+        <div class="ai-tip" id="aiRecTip">-</div>
+        <button id="applyRecBtn" class="main-play-btn" style="width:100%; justify-content:center;">⚡ 一鍵套用此推薦配方</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Brew Notes Modal -->
   <div id="noteModal" class="modal">
     <div class="modal-box">
@@ -240,12 +313,21 @@
     </div>
   </div>
 
+  <canvas id="workCanvas" style="display:none;"></canvas>
+
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
+
+    const DRIPPER_NAMES = {
+      switch: 'Hario Switch',
+      kadou: 'Kadou 星芒濾杯',
+      v60: 'Hario V60',
+      bluebottle: '藍瓶濾杯'
+    };
 
     const ALL_RECIPES = {
       switch: [
@@ -572,15 +654,27 @@
       document.getElementById('miniTarget').textContent = `目標 ${cur.target}g`;
     }
 
+    function selectDripperAndRecipe(dripperKey, recipeId) {
+      if (!ALL_RECIPES[dripperKey]) dripperKey = 'switch';
+      currentDripper = dripperKey;
+      const idx = ALL_RECIPES[dripperKey].findIndex(r => r.id === recipeId);
+      currentRecipeIdx = idx >= 0 ? idx : 0;
+
+      document.querySelectorAll('.dripper-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.dripper === currentDripper);
+      });
+      clearInterval(timer);
+      timer = null;
+      seconds = 0;
+      playBtn.textContent = '▶ 開始計時';
+      renderRecipeCards();
+      loadSelectedRecipe(true);
+    }
+
     // Dripper tab clicks
     document.querySelectorAll('.dripper-tab').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.dripper-tab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentDripper = btn.dataset.dripper;
-        currentRecipeIdx = 0;
-        renderRecipeCards();
-        loadSelectedRecipe(true);
+        selectDripperAndRecipe(btn.dataset.dripper, ALL_RECIPES[btn.dataset.dripper][0].id);
       });
     });
 
@@ -684,6 +778,238 @@
       document.getElementById('beanInput').value = '';
       document.getElementById('tasteInput').value = '';
       renderNotes();
+    });
+
+    // ================= OpenRouter Free Vision Bean Recognition =================
+    const aiModal = document.getElementById('aiModal');
+    const cameraInput = document.getElementById('cameraInput');
+    const galleryInput = document.getElementById('galleryInput');
+    const previewWrap = document.getElementById('previewWrap');
+    const beanPreviewImg = document.getElementById('beanPreviewImg');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const aiResultBox = document.getElementById('aiResultBox');
+    const openrouterKeyInput = document.getElementById('openrouterKeyInput');
+    const apiStatusSummary = document.getElementById('apiStatusSummary');
+    const workCanvas = document.getElementById('workCanvas');
+
+    let currentImgBase64 = null;
+    let lastRecommendation = null;
+
+    function refreshKeyStatus() {
+      const savedKey = localStorage.getItem('brew_openrouter_key') || '';
+      openrouterKeyInput.value = savedKey;
+      apiStatusSummary.textContent = savedKey
+        ? '🔑 OpenRouter 免費睇圖設定（已啟用 ✅ 可免 VPN 讀懂豆袋標籤）'
+        : '🔑 OpenRouter 免費睇圖設定（未設定，目前使用離線色度分析）';
+    }
+
+    document.getElementById('aiCamBtn').addEventListener('click', () => {
+      refreshKeyStatus();
+      aiModal.classList.add('show');
+    });
+    document.getElementById('closeAiBtn').addEventListener('click', () => aiModal.classList.remove('show'));
+    document.getElementById('takePhotoBtn').addEventListener('click', () => cameraInput.click());
+    document.getElementById('pickPhotoBtn').addEventListener('click', () => galleryInput.click());
+
+    document.getElementById('saveKeyBtn').addEventListener('click', () => {
+      const k = openrouterKeyInput.value.trim();
+      if (k) {
+        localStorage.setItem('brew_openrouter_key', k);
+        alert('已儲存 OpenRouter API Key！之後影豆袋就會自動使用免費視覺 AI 辨識。');
+      } else {
+        localStorage.removeItem('brew_openrouter_key');
+        alert('已清除 API Key，切換回離線色度分析模式。');
+      }
+      refreshKeyStatus();
+    });
+
+    function handleImageFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 800;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            const scale = maxDim / Math.max(w, h);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+          }
+          workCanvas.width = w;
+          workCanvas.height = h;
+          const ctx = workCanvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = workCanvas.toDataURL('image/jpeg', 0.82);
+          beanPreviewImg.src = dataUrl;
+          previewWrap.style.display = 'block';
+          currentImgBase64 = dataUrl.split(',')[1];
+          analyzeBtn.disabled = false;
+          aiResultBox.style.display = 'none';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    cameraInput.addEventListener('change', (e) => handleImageFile(e.target.files[0]));
+    galleryInput.addEventListener('change', (e) => handleImageFile(e.target.files[0]));
+
+    function runOfflineRoastAnalysis() {
+      const ctx = workCanvas.getContext('2d');
+      const w = workCanvas.width, h = workCanvas.height;
+      const startX = Math.floor(w * 0.25), startY = Math.floor(h * 0.25);
+      const sampleW = Math.max(1, Math.floor(w * 0.5)), sampleH = Math.max(1, Math.floor(h * 0.5));
+      const data = ctx.getImageData(startX, startY, sampleW, sampleH).data;
+
+      let totalLum = 0, count = 0;
+      for (let i = 0; i < data.length; i += 16) {
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        totalLum += 0.299 * r + 0.587 * g + 0.114 * b;
+        count++;
+      }
+      const avgLum = totalLum / Math.max(1, count);
+
+      if (avgLum > 92) {
+        return {
+          mode: '📊 離線色度分析（未設定 API Key）',
+          beanName: '淺焙咖啡豆（色度偏淺）',
+          roastLevel: '淺焙 Light',
+          process: '離線模式未能讀取標籤',
+          dripper: 'v60',
+          recipeId: 'v60_hoffmann',
+          reason: '偵測到豆色較淺，通常質地較硬、花果酸質豐富。推薦使用 V60 高溫五段脈衝法維持粉床溫度，將淺焙香氣同甜感徹底榨出。',
+          tip: '如想讀取豆袋上嘅產區與處理法，可喺上方展開貼上 OpenRouter API Key。'
+        };
+      } else if (avgLum > 58) {
+        return {
+          mode: '📊 離線色度分析（未設定 API Key）',
+          beanName: '淺中焙咖啡豆（均衡色澤）',
+          roastLevel: '淺中焙 Light-Medium',
+          process: '離線模式未能讀取標籤',
+          dripper: 'switch',
+          recipeId: 'devil',
+          reason: '豆色屬於經典淺中焙區間，最適合用 Hario Switch「惡魔沖法」，前段高溫滴濾搶香氣、後段 70°C 浸泡鎖住極致甜感並避開雜味。',
+          tip: '如手頭上支豆細粉較多，亦可改用 Switch「先水後粉」全浸泡。'
+        };
+      } else {
+        return {
+          mode: '📊 離線色度分析（未設定 API Key）',
+          beanName: '中深焙咖啡豆（深色烘焙）',
+          roastLevel: '中深焙 Medium-Dark',
+          process: '離線模式未能讀取標籤',
+          dripper: 'bluebottle',
+          recipeId: 'bb_sweet',
+          reason: '豆色偏深，容易過度萃取出現焦苦味。推薦使用藍瓶平底濾杯「單杯三段高甜法」，配合穩定水位帶出朱古力與焦糖般圓潤醇厚度。',
+          tip: '建議將水溫由 92°C 調低至 88°C–90°C，並略微調粗研磨度。'
+        };
+      }
+    }
+
+    function extractJsonFromText(text) {
+      const cleaned = text.replace(/```json/gi, '').replace(/```/g, '').trim();
+      const match = cleaned.match(/\{[\s\S]*\}/);
+      if (!match) throw new Error('模型未回傳有效 JSON 格式');
+      return JSON.parse(match[0]);
+    }
+
+    async function runOpenRouterAnalysis(apiKey) {
+      const recipeCatalog = Object.entries(ALL_RECIPES).map(([d, list]) =>
+        list.map(r => `- dripper: "${d}", recipeId: "${r.id}", name: "${r.name}" (${r.sub})`).join('\n')
+      ).join('\n');
+
+      const prompt = `你是一位專業香港精品咖啡師。請分析這張咖啡豆包裝袋或咖啡豆相片，辨識豆名/產區、烘焙度、處理法，並從以下 App 內建清單中選出「唯一一款」最推薦的沖煮配方：
+${recipeCatalog}
+
+請嚴格只回傳純 JSON 物件（不要加任何前言、解釋或 markdown 標記），欄位如下：
+{
+  "beanName": "辨識到的豆名或產區（如無標籤則寫「精品咖啡豆」）",
+  "roastLevel": "烘焙度（如：淺焙 / 淺中焙 / 中焙 / 中深焙）",
+  "process": "處理法（如：水洗 / 日曬 / 蜜處理 / 厭氧，睇唔到就寫「未標示」）",
+  "dripper": "必須係 switch / kadou / v60 / bluebottle 其中之一",
+  "recipeId": "必須完全對應上述清單內的 recipeId",
+  "reason": "用親切的香港繁體中文簡潔解釋點解呢款豆配呢個濾杯同沖法最夾（50-80字）",
+  "tip": "一條針對呢支豆的實戰調整貼士（如水溫、研磨度或防細粉建議）"
+}`;
+
+      const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+          'HTTP-Referer': window.location.href,
+          'X-Title': 'BrewMaster PRO'
+        },
+        body: JSON.stringify({
+          model: 'openrouter/free',
+          messages: [{
+            role: 'user',
+            content: [
+              { type: 'text', text: prompt },
+              { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${currentImgBase64}` } }
+            ]
+          }]
+        })
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error?.message || `HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      const rawText = data.choices?.[0]?.message?.content || '';
+      const parsed = extractJsonFromText(rawText);
+      const usedModel = data.model ? ` (${data.model.split('/').pop()})` : '';
+      parsed.mode = `✨ OpenRouter 免費 AI 辨識${usedModel}`;
+      return parsed;
+    }
+
+    function displayAiResult(rec) {
+      lastRecommendation = rec;
+      const dKey = ALL_RECIPES[rec.dripper] ? rec.dripper : 'switch';
+      const rObj = ALL_RECIPES[dKey].find(r => r.id === rec.recipeId) || ALL_RECIPES[dKey][0];
+      lastRecommendation.dripper = dKey;
+      lastRecommendation.recipeId = rObj.id;
+
+      document.getElementById('aiModeLabel').textContent = rec.mode;
+      document.getElementById('aiBeanName').textContent = rec.beanName || '精品咖啡豆';
+      document.getElementById('aiMetaChips').innerHTML = `
+        <span class="ai-chip">🔥 ${rec.roastLevel || '淺中焙'}</span>
+        <span class="ai-chip">🌿 ${rec.process || '未標示'}</span>
+        <span class="ai-chip">☕ ${DRIPPER_NAMES[dKey]}</span>
+      `;
+      document.getElementById('aiRecTitle').textContent = `推薦配方：${rObj.name}`;
+      document.getElementById('aiRecReason').textContent = rec.reason || '';
+      document.getElementById('aiRecTip').textContent = `💡 沖煮貼士：${rec.tip || '留意悶蒸排氣狀態，適度微調研磨度。'}`;
+      aiResultBox.style.display = 'block';
+    }
+
+    analyzeBtn.addEventListener('click', async () => {
+      if (!currentImgBase64) return;
+      const apiKey = (localStorage.getItem('brew_openrouter_key') || '').trim();
+      analyzeBtn.disabled = true;
+      analyzeBtn.textContent = apiKey ? '⏳ OpenRouter AI 正在分析豆袋與風味...' : '⏳ 正在分析咖啡豆色度...';
+
+      try {
+        const rec = apiKey ? await runOpenRouterAnalysis(apiKey) : runOfflineRoastAnalysis();
+        displayAiResult(rec);
+      } catch (err) {
+        alert(`OpenRouter 辨識失敗（${err.message}），將自動改用離線色度分析。`);
+        displayAiResult(runOfflineRoastAnalysis());
+      } finally {
+        analyzeBtn.disabled = false;
+        analyzeBtn.textContent = '🔍 重新分析';
+      }
+    });
+
+    document.getElementById('applyRecBtn').addEventListener('click', () => {
+      if (!lastRecommendation) return;
+      selectDripperAndRecipe(lastRecommendation.dripper, lastRecommendation.recipeId);
+      if (lastRecommendation.beanName) {
+        document.getElementById('beanInput').value = lastRecommendation.beanName;
+      }
+      aiModal.classList.remove('show');
+      playBeep(880, 120);
     });
 
     renderRecipeCards();
