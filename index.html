@@ -46,21 +46,21 @@
     .Action-bar { display: flex; gap: 8px; flex-wrap: nowrap; align-items: center; }
     .icon-btn { background: var(--card-inner); border: 1px solid var(--border); color: var(--text); padding: 7px 11px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; transition: 0.2s; white-space: nowrap; }
     .icon-btn.active { border-color: var(--amber); background: var(--amber-glow); color: var(--amber); }
-    .icon-btn.ai-highlight { border-color: rgba(245, 158, 11, 0.7); background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(180, 83, 9, 0.16)); color: #fbbf24; padding: 6px 11px; font-size: 0.78rem; font-weight: 700; }
     .badge-count { background: var(--amber); color: #000; font-weight: 800; font-size: 0.7rem; padding: 1px 6px; border-radius: 10px; }
 
-    /* Dripper Selector (4 Tabs) */
-    .dripper-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--card); padding: 7px; border-radius: 18px; border: 1px solid var(--border); margin-bottom: 14px; }
-    .dripper-tab { border: none; background: transparent; color: var(--text); padding: 12px 4px; border-radius: 13px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-weight: 700; font-size: 0.78rem; transition: 0.2s; text-align: center; }
-    .dripper-tab svg { width: 22px; height: 22px; }
+    /* Dripper Selector + AI Camera (5 Tabs in One Row) */
+    .dripper-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; background: var(--card); padding: 6px; border-radius: 18px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .dripper-tab { border: none; background: transparent; color: var(--text); padding: 10px 2px; border-radius: 13px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-weight: 700; font-size: 0.72rem; transition: 0.2s; text-align: center; white-space: nowrap; }
+    .dripper-tab svg { width: 20px; height: 20px; }
     .dripper-tab.active { background: var(--amber); color: #111; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3); }
+    .dripper-tab.ai-tab { background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(180, 83, 9, 0.14)); border: 1px solid rgba(245, 158, 11, 0.55); color: #fbbf24; }
+    .dripper-tab.ai-tab:active { background: var(--amber-glow); }
 
     /* Section Card */
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
     .card-title { font-size: 0.92rem; font-weight: 700; color: #e5e7eb; display: flex; align-items: center; gap: 6px; }
-    .tag-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-    .tag-pill { font-size: 0.72rem; font-weight: 700; color: var(--amber); background: var(--amber-glow); border: 1px solid rgba(245, 158, 11, 0.35); padding: 3px 8px; border-radius: 12px; white-space: nowrap; }
+    .tag-pill { font-size: 0.72rem; font-weight: 700; color: var(--amber); background: var(--amber-glow); border: 1px solid rgba(245, 158, 11, 0.35); padding: 3px 9px; border-radius: 12px; white-space: nowrap; }
 
     /* Recipe Cards List (Full Multi-line Display) */
     .recipe-list { display: flex; flex-direction: column; gap: 10px; }
@@ -156,7 +156,7 @@
     </div>
   </div>
 
-  <!-- 4 Big Dripper Selector Buttons -->
+  <!-- 4 Drippers + AI Camera Button in One Row -->
   <div class="dripper-tabs">
     <button class="dripper-tab active" data-dripper="switch">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="15" cy="12" r="2.5" fill="currentColor"/></svg>
@@ -174,13 +174,17 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-2.5 11H6.5L4 6z"/><line x1="6" y1="20" x2="18" y2="20"/><line x1="12" y1="17" x2="12" y2="20"/></svg>
       <span>藍瓶濾杯</span>
     </button>
+    <button id="aiCamBtn" class="dripper-tab ai-tab" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      <span>影豆推薦</span>
+    </button>
   </div>
 
   <!-- Recipe Selection List -->
   <div class="card">
     <div class="card-header">
       <div class="card-title">☰ 選擇淺中焙沖煮配方</div>
-      <button id="aiCamBtn" class="icon-btn ai-highlight">📷 影豆推薦</button>
+      <span id="recipeTag" class="tag-pill">浸滴混合 + 降溫</span>
     </div>
     <div id="recipeList" class="recipe-list"></div>
 
@@ -195,11 +199,8 @@
   <!-- Calculator & Parameters -->
   <div class="card">
     <div class="card-header">
-      <div class="card-title">⚖️ 粉水比例與水溫</div>
-      <div class="tag-group">
-        <span id="recipeTag" class="tag-pill">浸滴混合 + 降溫</span>
-        <span id="tempBadge" class="tag-pill">92°C → 70°C</span>
-      </div>
+      <div class="card-title">⚖️ 粉水比例與水溫參數</div>
+      <span id="tempBadge" class="tag-pill">92°C → 70°C</span>
     </div>
     <div class="param-grid">
       <div class="param-box">
@@ -673,7 +674,7 @@
       const idx = ALL_RECIPES[dripperKey].findIndex(r => r.id === recipeId);
       currentRecipeIdx = idx >= 0 ? idx : 0;
 
-      document.querySelectorAll('.dripper-tab').forEach(b => {
+      document.querySelectorAll('.dripper-tab[data-dripper]').forEach(b => {
         b.classList.toggle('active', b.dataset.dripper === currentDripper);
       });
       clearInterval(timer);
@@ -684,8 +685,8 @@
       loadSelectedRecipe(true);
     }
 
-    // Dripper tab clicks
-    document.querySelectorAll('.dripper-tab').forEach(btn => {
+    // Dripper tab clicks (exclude AI camera button)
+    document.querySelectorAll('.dripper-tab[data-dripper]').forEach(btn => {
       btn.addEventListener('click', () => {
         selectDripperAndRecipe(btn.dataset.dripper, ALL_RECIPES[btn.dataset.dripper][0].id);
       });
